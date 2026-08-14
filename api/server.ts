@@ -41,6 +41,11 @@ function toMovie(row: MovieRow): Movie {
 //   2. Responda 200 com o array normalizado: movies.map(toMovie).
 app.get("/movies", async (req: Request, res: Response) => {
   res.status(501).json({ message: "TODO: implementar GET /movies" });
+
+//IMPLEMENTADO
+  const movies = await db<MovieRow>('movies').select('*');
+  const normalizedMovies = movies.map(toMovie);
+  res.status(200).json(normalizedMovies);
 });
 
 // TODO (aluno): implementar GET /movies/:id
@@ -50,6 +55,15 @@ app.get("/movies", async (req: Request, res: Response) => {
 //   3. Se existir, responda 200 com toMovie(movie).
 app.get("/movies/:id", async (req: Request, res: Response) => {
   res.status(501).json({ message: "TODO: implementar GET /movies/:id" });
+
+//IMPLEMENTADO
+   const { id } = req.params;
+   const movie = await db<MovieRow>('movies').where({ id }).first();
+   
+   if (!movie) {
+    return res.status(404).json({ message: 'Filme não encontrado' });
+   }
+   res.status(200).json(toMovie(movie));
 });
 
 // TODO (aluno): implementar POST /movies
@@ -62,6 +76,15 @@ app.get("/movies/:id", async (req: Request, res: Response) => {
 //   3. Responda 201 com toMovie(movie).
 app.post("/movies", async (req: Request, res: Response) => {
   res.status(501).json({ message: "TODO: implementar POST /movies" });
+
+//IMPLEMENTADO
+  const [insertId] = await db('movies').insert(req.body);
+  const newMovie = await db<MovieRow>('movie').where({ id: insertId }).first();
+  
+  if (!newMovie) {
+    return res.status(404).json({ message: 'Filme não encontrado' });
+   }
+   res.status(200).json(toMovie(newMovie));
 });
 
 // TODO (aluno): implementar PUT /movies/:id
@@ -73,6 +96,21 @@ app.post("/movies", async (req: Request, res: Response) => {
 //   4. Reconsulte o registro atualizado e responda 200 com toMovie(movie).
 app.put("/movies/:id", async (req: Request, res: Response) => {
   res.status(501).json({ message: "TODO: implementar PUT /movies/:id" });
+
+//IMPLEMENTADO
+  const { id } = req.params;
+  const existingMovie = await db<MovieRow>('movies').where({ id }).first();
+
+  if (!existingMovie) {
+    return res.status(404).json({ message: 'Filme não encontrado' });
+  }
+  await db('movies').where({ id }).update(req.body);
+  const updatedMovie = await db<MovieRow>('movies').where({ id }).first();
+
+  if (!updatedMovie) {
+    return res.status(404).json({ message: 'Filme não encontrado' });
+  }
+  res.status(200).json(toMovie(updatedMovie));
 });
 
 // TODO (aluno): implementar DELETE /movies/:id
@@ -87,4 +125,12 @@ app.delete("/movies/:id", async (req: Request, res: Response) => {
 
 app.listen(PORT, () => {
   console.log(`API rodando em http://localhost:${PORT}`);
+
+//IMPLEMENTADO
+  const { id } = req.params;
+  const existingMovie = await db<MovieRow>('movies').where({ id }).first();
+
+  if (!existingMovie) {
+    return res.status(404).json({ message: 'Filme não encontrado' });
+  
 });
