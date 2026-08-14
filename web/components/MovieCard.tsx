@@ -33,28 +33,34 @@ export default function MovieCard({ movie, onToggle, onDelete }: MovieCardProps)
           - No onClick, chame onToggle(movie) para inverter o status
             watched deste filme (o handler em pages/index.tsx faz a
             chamada PUT e atualiza o estado local).
-        */}
+        */
         <button
           type="button"
-          onClick={() => {}}
-          className="rounded border border-gray-300 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50"
+        onClick={() => {onToggle}}
+        className="rounded border border-gray-300 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50"
         >
-          Alternar status
+          Alternar assistido
         </button>
 
+        }
+      
         {/*
           TODO (aluno): botão "remover"
           - No onClick, chame onDelete(movie.id) para excluir este filme
             (o handler em pages/index.tsx faz a chamada DELETE e
             atualiza o estado local).
-        */}
+        */
+        
         <button
           type="button"
-          onClick={() => {}}
-          className="rounded border border-red-300 px-3 py-1 text-xs font-medium text-red-600 hover:bg-red-50"
+          onClick={() => {onDelete}}
+          className="rounded border border-gray-300 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50"
         >
           Remover
         </button>
+        
+        }
+        
       </div>
     </div>
   );
